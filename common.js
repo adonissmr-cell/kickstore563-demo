@@ -15,7 +15,7 @@ function toast(t){let e=document.getElementById('kt');if(!e){e=document.createEl
   e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2500)}
 
 function ensureDrawer(){if(document.getElementById('kd'))return;
-  document.body.insertAdjacentHTML('beforeend',`<div class="kd-ov" id="kdo"></div><aside class="kd" id="kd"><div class="kd-h"><span id="kdt">Карточка</span><button id="kdx" aria-label="Закрыть">✕</button></div><div class="kd-b" id="kdb"></div><div class="kd-f" id="kdf"></div></aside>`);
+  document.body.insertAdjacentHTML('beforeend',`<div class="kd-ov" id="kdo"></div><aside class="kd" id="kd" data-lenis-prevent><div class="kd-h"><span id="kdt">Карточка</span><button id="kdx" aria-label="Закрыть">✕</button></div><div class="kd-b" id="kdb"></div><div class="kd-f" id="kdf"></div></aside>`);
   const c=()=>{kd.classList.remove('on');kdo.classList.remove('on');document.documentElement.classList.remove('kd-lock');window.__lenis&&window.__lenis.start()};
   kdo.onclick=c;kdx.onclick=c;document.addEventListener('keydown',e=>e.key==='Escape'&&c());}
 
@@ -25,7 +25,7 @@ function openP(id){ensureDrawer();
   kdb.innerHTML=`<div class="kd-main" id="kdm"><img id="kdi" src="${IMG(all[0])}" alt=""><span class="kd-lbl" id="kdl">01 / ${String(all.length).padStart(2,'0')}</span><button class="kd-nav l" id="kdp">←</button><button class="kd-nav r" id="kdn">→</button><span class="kd-drag">Тяните, чтобы покрутить</span></div>
   <div class="kd-th">${all.map((n,i)=>`<button class="${i?'':'on'}" data-i="${i}"><img src="${IMG(n)}" alt=""></button>`).join('')}</div>
   <h3 class="kd-name">${x.model}</h3><div class="kd-price">${x.sold?'Продано':rub(x.price)}</div>
-  <div class="kd-specs"><div><span>Размер</span><b>${x.us||'—'} US</b></div><div><span>Стелька</span><b>${x.cm?x.cm+' см':'—'}</b></div><div><span>Состояние</span><b>Новые</b></div><div><span>Наличие</span><b>${x.sold?'Нет':'1 пара'}</b></div></div>
+  <div class="kd-specs"><div><span>Размер</span><b>${x.us||'—'} US</b></div><div><span>Стелька</span><b>${x.cm?x.cm+' см':'—'}</b></div><div><span>Бренд</span><b>${x.brand}</b></div><div><span>Наличие</span><b>${x.sold?'Нет':'1 пара'}</b></div></div>
   ${x.tag?`<button class="kd-tag" id="kdtag"><img src="${IMG(x.tag)}" alt=""><span><b>Бирка с артикулом</b><small>Сверьте код до покупки</small></span></button>`:''}
   <ul class="kd-list"><li>Оригинал, живые фото этой пары</li><li>Дополнительные фото и видео по запросу</li><li>Самара: встреча или отправка, обсудим в чате</li></ul>`;
   const msg=`Здравствуйте! Хочу ${x.title}, размер ${x.us} US. Пара ещё в наличии?`;
