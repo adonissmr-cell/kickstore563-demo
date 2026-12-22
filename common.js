@@ -29,7 +29,7 @@ function openP(id){ensureDrawer();
   ${x.tag?`<button class="kd-tag" id="kdtag"><img src="${IMG(x.tag)}" alt=""><span><b>Бирка с артикулом</b><small>Сверьте код до покупки</small></span></button>`:''}
   <ul class="kd-list"><li>Оригинал, живые фото этой пары</li><li>Дополнительные фото и видео по запросу</li><li>Самара: встреча или отправка, обсудим в чате</li></ul>`;
   const msg=`Здравствуйте! Хочу ${x.title}, размер ${x.us} US. Пара ещё в наличии?`;
-  kdf.innerHTML=x.sold?`<a class="kd-btn" href="${MGR}" target="_blank">Спросить похожую пару</a>`:`<button class="kd-btn" id="kdbuy"><span>Купить в Telegram</span><span>${rub(x.price)}</span></button><small>Сообщение с моделью и размером скопируется автоматически</small>`;
+  kdf.innerHTML=x.sold?`<a class="kd-btn" href="${MGR}" target="_blank">Спросить похожую пару</a>`:`<button class="kd-btn" id="kdbuy"><span>Купить в Telegram</span><span>${rub(x.price)}</span></button><small>Откроется чат в Telegram с уже готовым сообщением. Останется нажать «Отправить».</small>`;
   const th=kdb.querySelectorAll('.kd-th button');
   const go=i=>{k=(i+all.length)%all.length;kdi.src=IMG(all[k]);kdl.textContent=all[k]===x.tag?'Бирка · артикул':`${String(k+1).padStart(2,'0')} / ${String(all.length).padStart(2,'0')}`;th.forEach((t,j)=>t.classList.toggle('on',j===k))};
   th.forEach(t=>t.onclick=()=>go(+t.dataset.i));kdp.onclick=()=>go(k-1);kdn.onclick=()=>go(k+1);
@@ -37,7 +37,7 @@ function openP(id){ensureDrawer();
   let sx=null;const m=kdm;m.onpointerdown=e=>{if(e.target.closest('button'))return;sx=e.clientX;m.setPointerCapture(e.pointerId)};
   m.onpointermove=e=>{if(sx===null)return;const d=e.clientX-sx;if(Math.abs(d)>50){go(k+(d<0?1:-1));sx=e.clientX}};m.onpointerup=()=>sx=null;
   if(window.kdtag)kdtag.onclick=()=>{go(all.length-1);kdb.scrollTo({top:0,behavior:'smooth'})};
-  if(window.kdbuy)kdbuy.onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(msg).catch(()=>{});toast('Сообщение скопировано, открываем Telegram');setTimeout(()=>window.open(MGR,'_blank'),700)};
+  if(window.kdbuy)kdbuy.onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(msg).catch(()=>{});window.open(MGR+'?text='+encodeURIComponent(msg),'_blank')};
   kd.classList.add('on');kdo.classList.add('on');document.documentElement.classList.add('kd-lock');window.__lenis&&window.__lenis.stop();kdb.scrollTop=0;
 }
 window.KSX={items,avail,rub,IMG,openP,toast,MGR};

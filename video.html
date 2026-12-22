@@ -443,11 +443,11 @@ function openP(id){
  ${x.tag?`<button class="tagbtn" id="tb"><img src="img/${x.tag}.webp" alt=""><span><b>Фото бирки с артикулом</b><br><span style="color:var(--mut)">Нажмите, чтобы посмотреть и сверить код</span></span></button>`:''}
  <div class="chk"><div>${ck}Оригинал, живые фото этой самой пары</div><div>${ck}Можно попросить дополнительные фото и видео</div><div>${ck}Самара: встреча или отправка, договоримся в чате</div></div>`;
  const msg=`Здравствуйте! Хочу ${x.title}, размер ${x.us} US. Пара ещё в наличии?`;
- $('#drf').innerHTML=x.sold?`<a class="btn btn-dark" href="${MGR}" target="_blank">Спросить похожую пару</a>`:`<button class="btn btn-dark" id="buy">Купить в Telegram · ${rub(x.price)}</button><small>Сообщение с моделью и размером скопируется, останется вставить в чат</small>`;
+ $('#drf').innerHTML=x.sold?`<a class="btn btn-dark" href="${MGR}" target="_blank">Спросить похожую пару</a>`:`<button class="btn btn-dark" id="buy">Купить в Telegram · ${rub(x.price)}</button><small>Откроется чат в Telegram с уже готовым сообщением. Останется нажать «Отправить».</small>`;
  const th=$('#drb').querySelectorAll('.th button'),go=i=>{k=(i+all.length)%all.length;$('#mi').src=`img/${all[k]}.webp`;$('#ml').textContent=all[k]==x.tag?'Бирка с артикулом':`Фото ${k+1} из ${all.length}`;th.forEach((t,j)=>t.classList.toggle('on',j==k))};
  th.forEach(t=>t.onclick=()=>go(+t.dataset.i));$('#pv').onclick=()=>go(k-1);$('#nx').onclick=()=>go(k+1);
  if($('#tb'))$('#tb').onclick=()=>{go(all.length-1);$('#drb').scrollTo({top:0,behavior:'smooth'})};
- if($('#buy'))$('#buy').onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(msg).catch(()=>{});toast('Сообщение скопировано, открываем Telegram');setTimeout(()=>window.open(MGR,'_blank'),700)};
+ if($('#buy'))$('#buy').onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(msg).catch(()=>{});window.open(MGR+'?text='+encodeURIComponent(msg),'_blank')};
  $('#ov').classList.add('on');$('#dr').classList.add('on');document.body.style.overflow='hidden';$('#drb').scrollTop=0;
 }
 const close=()=>{$('#ov').classList.remove('on');$('#dr').classList.remove('on');document.body.style.overflow=''};
@@ -469,7 +469,7 @@ $('#cm').oninput=sz;sz();$('#fits').onclick=e=>{const f=e.target.closest('.fit')
 
 $('#look').innerHTML=[['91_2','Nike Initiator'],['99_4','New Balance 740'],['104_3','Nike Shox Ride 2'],['115_4','Nike Initiator'],['80_4','New Balance 1906R']].map(([n,t])=>`<figure><img src="img/${n}.webp" alt="${t}" loading="lazy"><figcaption>${t}</figcaption></figure>`).join('');
 
-const F=[['Как купить пару?','Нажмите «Купить в Telegram» в карточке. Сообщение с моделью и размером скопируется, вставьте его в чат с менеджером @m77_kg.'],['Как убедиться, что это оригинал?','В каждой карточке есть фото бирки с артикулом. Проверьте код в поиске, попросите дополнительные фото или видео, задайте любые вопросы в чате.'],['Как получить заказ?','Мы в Самаре. Встречу или отправку обсудим в чате, подберём удобный вариант.'],['Нет моего размера, что делать?','Напишите, какую модель и размер ищете. Новые поступления сначала появляются в нашем Telegram-канале.'],['Цены актуальные?','Цены указаны с публикаций в канале. Точную цену и наличие подтвердит менеджер.']];
+const F=[['Как купить пару?','Нажмите «Купить в Telegram» в карточке. Откроется чат с менеджером @m77_kg, сообщение с моделью и размером уже будет вставлено. Останется нажать «Отправить».'],['Как убедиться, что это оригинал?','В каждой карточке есть фото бирки с артикулом. Проверьте код в поиске, попросите дополнительные фото или видео, задайте любые вопросы в чате.'],['Как получить заказ?','Мы в Самаре. Встречу или отправку обсудим в чате, подберём удобный вариант.'],['Нет моего размера, что делать?','Напишите, какую модель и размер ищете. Новые поступления сначала появляются в нашем Telegram-канале.'],['Цены актуальные?','Цены указаны с публикаций в канале. Точную цену и наличие подтвердит менеджер.']];
 $('#faqL').innerHTML=F.map(f=>`<div class="q"><button>${f[0]}</button><p>${f[1]}</p></div>`).join('');
 $('#faqL').onclick=e=>{const b=e.target.closest('button');if(b)b.parentNode.classList.toggle('on')};
 
