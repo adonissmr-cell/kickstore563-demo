@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://adonissmr-cell.github.io/kickstore563-demo/sitemap.xml

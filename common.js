@@ -9,7 +9,7 @@ items.forEach(x=>{x.brand=/NEW BALANCE/i.test(x.name)?'New Balance':/ASICS/i.tes
   x.model=x.title.replace(/^(Nike|New Balance|Asics)\s+/i,'');});
 const avail=items.filter(x=>!x.sold).sort((a,b)=>b.id-a.id);
 const rub=p=>p?p.toLocaleString('ru-RU')+' ₽':'';
-const IMG=(n)=>`../img/${n}.webp`;
+const IMG=(n)=>`img/${n}.webp`;
 
 function toast(t){let e=document.getElementById('kt');if(!e){e=document.createElement('div');e.id='kt';e.className='kt';document.body.appendChild(e)}
   e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2500)}
